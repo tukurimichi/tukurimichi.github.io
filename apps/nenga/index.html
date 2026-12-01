@@ -84,12 +84,97 @@
 .more-tools b{display:block;font-size:13.5px}
 .more-tools small{display:block;font-size:11.5px;opacity:.7}
 </style>
+<style>
+/* 帳面風（2026-12-01 デザイナー5人の話し合いより） */
+:root { --bg: #F4EEDF; --surface: #F8F2E3; --ink-muted: #4A4030; --line: #2B2318; --dash: #CFC3A8; }
+body { font-family: "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", sans-serif; padding: 32px 48px 72px; }
+@media (max-width: 760px) { body { padding: 20px 16px 96px; } }
+h1, .faq h2, .steps b { font-family: "Shippori Mincho B1", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: .08em; margin: 16px 0 8px; }
+@media (max-width: 760px) { h1 { font-size: 22px; letter-spacing: .04em; } }
+.lead { color: var(--ink-muted); font-size: 13.5px; }
+.steps { display: flex; gap: 0; margin: 0 0 20px; padding: 0; list-style: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps li { flex: 1; padding: 8px 10px; font-size: 12.5px; color: var(--ink-muted); border-left: 1px solid var(--dash); }
+.steps li:first-child { border-left: none; }
+.steps b { display: block; font-size: 16px; color: var(--accent); }
+.tabs { gap: 0; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.tabs button { border: none; border-radius: 0; background: none; padding: 10px 20px 8px; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--ink-muted); }
+.tabs button.on { background: none; color: var(--ink); border-bottom-color: var(--ink); }
+.grid { grid-template-columns: 340px minmax(0, 1fr); gap: 32px; }
+.grid > .panel:last-child { order: -1; background: none; border: none; padding: 0; position: sticky; top: 16px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; gap: 20px; } .grid > .panel:last-child { order: 0; position: static; } }
+.panel { border-radius: 0; border: none; background: none; padding: 0; }
+.steps { border: none !important; } .steps li { border-left: none !important; padding-left: 0; }
+.faq, .foot { border-top: none !important; }
+.lbl { color: var(--ink); font-size: 12px; margin: 18px 0 6px; padding-left: 8px; border-left: 3px solid var(--accent); }
+input[type=text], textarea, select { border-radius: 0; border: none; border-bottom: 1px solid var(--line); background: transparent; padding: 7px 2px; }
+textarea { border: 1px solid var(--dash); background: #fff; padding: 6px 8px; }
+input[type=text]:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+table.addr th { color: var(--ink); border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.addr td { border-bottom: 1px solid var(--dash); }
+table.addr td input { border-bottom: none; }
+table.addr tr.sel td { background: #F1DED6; }
+.sbtn, .seg button { border-radius: 2px; border: 1px solid var(--line); background: transparent; }
+.seg button.on { background: var(--ink); border-color: var(--ink); }
+.pics button:has(img) { border-radius: 2px; border: 2px solid transparent; }
+.pics button.on:has(img) { background: #fff; border-color: var(--accent); }
+.pics img { border-radius: 0; }
+.btn { border-radius: 2px; }
+.btn:active { transform: translateY(2px); }
+.btn + .btn { background: transparent !important; }
+.prevbox .card { box-shadow: none; border: 1px solid var(--line); }
+.hint { color: var(--ink-muted); }
+.toast { border-radius: 2px; }
+.faq { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 8px; }
+.faq h2 { font-size: 18px; margin: 16px 0 8px; padding-left: 8px; border-left: 3px solid var(--accent); }
+.faq details { border-bottom: 1px dashed var(--dash); padding: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary span { color: var(--accent); margin-right: 10px; font-family: "Yu Mincho", serif; }
+.faq details p { margin: 8px 0 0 30px; line-height: 1.9; }
+.foot { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 2; color: var(--ink-muted); }
+.foot a { color: var(--ink); }
+@media (max-width: 760px) {
+  .steps li { padding: 6px 6px; font-size: 11px; }
+  table.addr thead { display: none; }
+  table.addr, table.addr tbody, table.addr tr, table.addr td { display: block; width: 100%; }
+  table.addr tr { border: 1px solid var(--line); margin-bottom: 10px; padding: 4px 8px 6px; background: #fff; }
+  table.addr td { border: none; display: grid; grid-template-columns: 64px 1fr; align-items: center; }
+  table.addr td::before { font-size: 11px; color: var(--ink-muted); }
+  table.addr td:nth-child(1) { display: block; text-align: left; width: auto; font-weight: 700; }
+  table.addr td:nth-child(1)::before { content: "No."; margin-right: 4px; }
+  table.addr td:nth-child(2)::before { content: "郵便番号"; }
+  table.addr td:nth-child(3)::before { content: "住所"; }
+  table.addr td:nth-child(4)::before { content: "建物・部屋"; }
+  table.addr td:nth-child(5)::before { content: "氏名"; }
+  table.addr td:nth-child(6)::before { content: "連名"; }
+  table.addr td input { border-bottom: 1px solid var(--dash); }
+  #printAll, #printUra { position: sticky; bottom: 0; z-index: 5; box-shadow: 0 0 0 8px var(--bg); }
+}
+/* くっきりした線をやめてフェードで分ける（画面だけ。印刷の #print には効かない） */
+.tabs { border-bottom: none; background: linear-gradient(90deg, rgba(43,35,24,.22), rgba(43,35,24,0)) left bottom / 100% 1px no-repeat; }
+.sbtn, .seg button { border: none !important; background: #E9E0CB; }
+.seg button.on { background: var(--ink); }
+.pics button:has(img) { background: none; border: none !important; box-shadow: 0 0 0 0 transparent; }
+.pics button.on:has(img) { box-shadow: 0 0 0 3px var(--accent); }
+input[type=text], textarea { border: none !important; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.85)); }
+textarea { background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.4)); }
+table.addr th { border-bottom: none; }
+table.addr td { border-bottom: none; }
+table.addr tr + tr td { background-image: linear-gradient(90deg, rgba(43,35,24,0), rgba(43,35,24,.12), rgba(43,35,24,0)); background-size: 100% 1px; background-repeat: no-repeat; }
+.btn + .btn { border: none !important; background: #E9E0CB !important; }
+.prevbox .card { border: none; box-shadow: 0 10px 40px rgba(43,35,24,.18), 0 2px 6px rgba(43,35,24,.08); }
+.faq details { border-bottom: none; background: linear-gradient(90deg, rgba(43,35,24,.12), rgba(43,35,24,0)) left bottom / 100% 1px no-repeat; }
+.lbl { border-left: none; padding-left: 0; } .faq h2 { border-left: none; padding-left: 0; }
+@media (max-width: 760px) { table.addr tr { border: none; background: rgba(255,255,255,.6); box-shadow: 0 4px 18px rgba(43,35,24,.08); } table.addr td input { border: none !important; } #printAll, #printUra { box-shadow: 0 -12px 16px var(--bg); } }
+</style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../../tools.html">← つくるみち の道具箱へ</a>
   <h1>年賀状 印刷 2027（無料・宛名と裏面）</h1>
-  <p class="lead">2027年（令和9年・未年）の年賀状を、家のプリンターで印刷できます。宛名面は住所録から縦書きで、裏面は賀詞とひつじの絵を選ぶだけ。登録なし・広告なし。入れた住所はこの端末の中だけに保存し、どこにも送りません。</p>
+  <p class="lead">2027年（令和9年・未年）の年賀状を、家のプリンターで印刷できます。宛名面は住所録から縦書きで、裏面は賀詞とひつじの絵を選ぶだけ。入れた住所はこの端末の中だけに保存し、どこにも送りません。</p>
+  <ol class="steps"><li><b>一</b>住所録を入れる</li><li><b>二</b>差出人を入れる</li><li><b>三</b>宛名と裏面を刷る</li></ol>
 
   <div class="tabs" id="tabs"><button type="button" data-v="addr">宛名面</button><button type="button" data-v="ura">裏面</button></div>
 
@@ -141,22 +226,13 @@
 
   <section class="faq">
     <h2>よくある質問</h2>
-    <h3>住所録はどこに保存されますか？</h3>
-    <p>この端末のブラウザの中だけです。サーバーには送りません。ページを閉じても、同じ端末・同じブラウザで開けば残っています。共用のパソコンでは、使い終わったら行を消してください。</p>
-    <h3>番地の数字は漢数字になりますか？</h3>
-    <p>縦書きなので、住所の数字は自動で漢数字（1-2-3 → 一―二―三）にします。郵便番号は枠に合わせて算用数字のままです。</p>
-    <h3>郵便番号の位置がずれます</h3>
-    <p>プリンターごとに少しずれます。「印刷位置のずらし」に mm で入れてください（右・下がプラス）。普通紙で試し刷りして、はがきと重ねて透かすと分かりやすいです。</p>
-    <h3>2027年は何年ですか？</h3>
-    <p>令和9年、干支は未（ひつじ）です。</p>
+    <details><summary><span>01</span>住所録はどこに保存されますか？</summary><p>この端末のブラウザの中だけです。サーバーには送りません。ページを閉じても、同じ端末・同じブラウザで開けば残っています。共用のパソコンでは、使い終わったら行を消してください。</p></details>
+    <details><summary><span>02</span>番地の数字は漢数字になりますか？</summary><p>縦書きなので、住所の数字は自動で漢数字（1-2-3 → 一―二―三）にします。郵便番号は枠に合わせて算用数字のままです。</p></details>
+    <details><summary><span>03</span>郵便番号の位置がずれます</summary><p>プリンターごとに少しずれます。「印刷位置のずらし」に mm で入れてください（右・下がプラス）。普通紙で試し刷りして、はがきと重ねて透かすと分かりやすいです。</p></details>
+    <details><summary><span>04</span>2027年は何年ですか？</summary><p>令和9年、干支は未（ひつじ）です。</p></details>
   </section>
 
-  <nav class="more-tools" aria-label="ほかの道具"><h2>ほかの道具</h2><p class="mt-sub">どれも無料・広告なし。ブラウザの中だけで動きます。</p><ul>
-    <li><a href="../calendar/"><span class="mt-i">📅</span><span><b>カレンダー印刷</b><small>2027年・祝日入り・A4</small></span></a></li>
-    <li><a href="../inkan/"><span class="mt-i">🔴</span><span><b>電子印鑑</b><small>丸印・日付印・角印</small></span></a></li>
-    <li><a href="../qr/"><span class="mt-i">🔳</span><span><b>QRコード作成</b><small>期限なし</small></span></a></li>
-    <li><a href="../pdf/"><span class="mt-i">📄</span><span><b>PDF結合</b><small>複数のPDFを1つに</small></span></a></li>
-  </ul><p class="mt-sub" style="margin:12px 0 0"><a href="../../tools.html" style="display:inline;border:none;padding:0;background:none;text-decoration:underline">道具の一覧へ →</a></p></nav>
+  <p class="foot">ほかの道具：<a href="../calendar/">カレンダー印刷</a>・<a href="../inkan/">電子印鑑</a>・<a href="../qr/">QRコード作成</a>・<a href="../pdf/">PDF結合</a>・<a href="../../tools.html">道具の一覧</a></p>
 </div>
 <div id="print"></div>
 <div class="toast" id="toast"></div>
